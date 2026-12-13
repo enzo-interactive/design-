@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Images d'archive du projet Lausanne reconstructions : 100 jours de photos à faire défiler avec une molette.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Lausanne reconstructions — images d'archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="logo.svg">
+</head>
+<body>
+<main>
+<header>
+ <img src="logo.svg" alt="lausanne reconstructions" width="104">
+ <h1>Images d'archive<br>du projet</h1>
+ <button id="snd" aria-pressed="true" aria-label="Son">son on</button>
+</header>
+<div class="frame"><img id="a" alt=""><img id="b" class="off" alt=""><span class="num" id="num">001 / 101</span></div>
+<section class="dial">
+ <div id="knob" role="slider" tabindex="0" aria-label="Molette : choisir la photo" aria-valuemin="1" aria-valuemax="101" aria-valuenow="1">
+  <svg viewBox="-150 -150 300 300"><g id="rot">
+   <circle r="114" fill="#fff"/>
+   <circle r="114.2" fill="none" stroke="#1d1d1b" stroke-width="35"/>
+   <line x1="0" y1="-147" x2="0" y2="0" stroke="#1d1d1b" stroke-width="30"/>
+  </g></svg>
+ </div>
+ <p>faite bouger la molette<br>pour faire défiler les photos</p>
+</section>
+
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>
