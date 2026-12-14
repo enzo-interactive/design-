@@ -2,7 +2,6 @@
 // ===== Réglages =====
 const STEP=45;        // degrés à tourner pour passer 1 photo (plus grand = plus lent)
 const RES=.8;         // résistance du doigt (1 = aucune)
-const BOOST=.4;       // plus on tourne vite, plus ça défile vite
 const TENSION=.3;     // la molette "force" un peu avant de sauter au cran suivant
 const SPRING=.32;     // raideur du ressort (saut au cran)
 const DAMP=.62;       // amortissement (plus petit = plus de rebond)
@@ -73,20 +72,24 @@ function run(){
   loop=requestAnimationFrame(f);
 }
 function move(d){raw+=d;show(notch());run()}
-const ang=e=>{const r=knob.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
-
-knob.addEventListener('pointerdown',e=>{unlock();music();e.preventDefault();drag=true;last=ang(e);lt=performance.now();knob.setPointerCapture(e.pointerId);run()});
-knob.addEventListener('pointermove',e=>{
+// ===== Glisser de gauche à droite (sur toute la zone de la molette) =====
+const PX=55;          // pixels à glisser pour passer 1 photo (plus grand = plus lent)
+const zone=document.querySelector('.dial')||knob;
+zone.style.touchAction='none';zone.style.cursor='ew-resize';
+let lx=0;
+zone.addEventListener('pointerdown',e=>{unlock();music();e.preventDefault();drag=true;lx=e.clientX;zone.setPointerCapture(e.pointerId);run()});
+zone.addEventListener('pointermove',e=>{
   if(!drag)return;
-  const a=ang(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;
-  const now=performance.now(),dt=Math.max(now-lt,1);lt=now;
-  const g=RES*(1+Math.min(Math.abs(d)/dt*BOOST*2,1));  // vitesse selon la force
-  move(d*g);
+  const dx=e.clientX-lx;lx=e.clientX;
+  let d=dx*STEP/PX;                                   // vitesse constante : la force ne fait pas sauter de photo
+  const before=notch();raw+=d;
+  if(Math.abs(notch()-before)>1)raw=(before+Math.sign(d))*STEP; // jamais plus d'1 photo d'un coup
+  show(notch());run();
 });
 const end=()=>{if(drag){drag=false;raw=notch()*STEP;run()}};   // lâché = reste sur le cran, pas d'élan
-knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);
+zone.addEventListener('pointerup',end);zone.addEventListener('pointercancel',end);
 let wt;
-knob.addEventListener('wheel',e=>{unlock();e.preventDefault();drag=true;move(e.deltaY*.12*RES);clearTimeout(wt);wt=setTimeout(end,120)},{passive:false});
+knob.addEventListener('wheel',e=>{unlock();e.preventDefault();drag=true;move(Math.max(-STEP*.9,Math.min(STEP*.9,(e.deltaX||e.deltaY)*.12*RES)));clearTimeout(wt);wt=setTimeout(end,120)},{passive:false});
 knob.addEventListener('keydown',e=>{unlock();
   if(e.key==='ArrowRight'||e.key==='ArrowUp'){raw=notch()*STEP+STEP;show(notch());run();e.preventDefault()}
   if(e.key==='ArrowLeft'||e.key==='ArrowDown'){raw=notch()*STEP-STEP;show(notch());run();e.preventDefault()}
@@ -98,7 +101,7 @@ for(let k=1;k<=3;k++){pre(k);pre(-k)}
 rot.setAttribute('transform','rotate(0)');
 
 // bloque le défilement de la page pendant qu'on tourne (iOS)
-knob.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
-knob.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+zone.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+zone.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 }
