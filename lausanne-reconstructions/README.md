@@ -1,6 +1,6 @@
 # Lausanne reconstructions — images d'archive
 
-Site mobile : on tourne une molette pour faire défiler les 101 photos du projet « 100 jours » (ordre aléatoire, musique de fond, clic à chaque photo).
+Site mobile : on tourne une molette pour faire défiler les 100 photos du projet « 100 jours » (ordre aléatoire, musique de fond, clic à chaque photo).
 
 Projet ēracom — Enzo Sollazzi, 2026.
 
@@ -18,7 +18,7 @@ index.html        la page
 css/style.css     la mise en page
 js/script.js      la molette, les sons, l'ordre aléatoire
 audio/            musique de fond + clic de la molette
-img/              les 101 photos (réduites à 900 px)
+img/              les 100 photos (réduites à 900 px)
 logo.svg          logo
 ```
 
